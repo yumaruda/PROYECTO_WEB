@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iniciar Sesion</title>
+<link href="../css/IniciarSesion.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+  <button class="oval-button top-left">Nombre</button>
+  <div class="login-container">
+    <h2>Iniciar Sesión</h2>
+    <img src="../imagenes/IniciarSesion.jpg" alt="Foto de perfil" class="profile-image">
+    <form method="POST" action="/login">
+      <input type="email" name="email" placeholder="Correo" required>
+      <input type="password" name="password" placeholder="Contraseña" required>
+      <button type="submit" class="login-btn">Entrar</button>
+    </form>
+    
+    <a href="/crear-cuenta" class="register-link">¿No tienes cuenta? Crea una</a>
+  </div>
+
+</body>
+</html>

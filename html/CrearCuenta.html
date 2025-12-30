@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Crear Cuenta</title>
+    <link href="/css/CrearCuenta.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+
+<div class="navbar">Veterinaria</div>
+
+<div class="container">
+    <h2>CREAR CUENTA</h2>
+    <form id="registroForm" action="/procesar-registro" method="POST" enctype="multipart/form-data">
+
+        <div>
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" required minlength="2" maxlength="50"
+                   pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$">
+        </div>
+
+        <div>
+            <label for="apellido1">Primer Apellido</label>
+            <input type="text" id="apellido1" name="apellido1" required minlength="2" maxlength="50"
+                   pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$">
+        </div>
+
+        <div>
+            <label for="apellido2">Segundo Apellido (opcional)</label>
+            <input type="text" id="apellido2" name="apellido2" minlength="2" maxlength="50"
+                   pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$">
+        </div>
+
+        <div>
+            <label for="fecha">Fecha de Nacimiento</label>
+            <input type="date" id="fecha" name="fecha_nacimiento" required>
+        </div>
+
+        <div class="full-width">
+            <label>Sexo</label>
+            <div class="gender-options">
+                <label><input type="radio" name="sexo" value="Masculino" required> Masculino</label>
+                <label><input type="radio" name="sexo" value="Femenino"> Femenino</label>
+                <label><input type="radio" name="sexo" value="Prefiero no decirlo"> Prefiero no decirlo</label>
+            </div>
+        </div>
+
+        <div class="full-width phone-entry-group">
+            <div class="phone-type-input">
+                <label>Teléfono</label>
+                <select name="telefono_tipo">
+                    <option value="celular">Celular</option>
+                    <option value="fijo">Fijo</option>
+                    <option value="casa">Casa</option>
+                </select>
+            </div>
+
+            <div class="phone-number-input">
+                <label>Número</label>
+                <input type="tel" name="telefono_numero" required
+                       pattern="^\d{10}$" minlength="10" maxlength="10">
+            </div>
+        </div>
+
+        <div class="full-width" id="telefonosExtra"></div>
+
+        <div class="full-width">
+            <button type="button" class="add-btn" onclick="agregarTelefono()">Agregar otro teléfono</button>
+        </div>
+
+        <div class="full-width">
+            <label>Calle</label>
+            <input type="text" name="calle" required minlength="3" maxlength="50">
+        </div>
+
+        <div>
+            <label>Num.Ext</label>
+            <input type="tel" name="ne" required pattern="^\d{1,5}$">
+        </div>
+
+        <div>
+            <label>Num.Int (opcional)</label>
+            <input type="tel" name="ni">
+        </div>
+
+        <div>
+            <label>Alcaldía</label>
+            <input type="text" name="alcaldia" required>
+        </div>
+
+        <div>
+            <label>Estado</label>
+            <input type="text" name="estado" required>
+        </div>
+
+        <div>
+            <label>Colonia</label>
+            <input type="text" name="colonia" required>
+        </div>
+
+        <div>
+            <label>Código Postal</label>
+            <input type="tel" name="cp" required pattern="^\d{5}$">
+        </div>
+
+        <div class="full-width">
+            <label>Referencias</label>
+            <input type="text" name="referencia" required>
+        </div>
+
+        <div class="full-width">
+            <label>Correo</label>
+            <input type="email" name="correo" required>
+        </div>
+
+        <div class="full-width passwords-group">
+            <div>
+                <label>Contraseña</label>
+                <input type="password" name="contrasena" required minlength="8" maxlength="72">
+            </div>
+
+            <div>
+                <label>Confirmar Contraseña</label>
+                <input type="password" id="confirmarContrasena" required minlength="8" maxlength="72">
+            </div>
+        </div>
+
+        <div class="photo-upload full-width">
+            <label>Foto (.jpg)</label>
+            <input type="file" name="foto" accept=".jpg,.jpeg" required>
+        </div>
+
+        <div class="full-width">
+            <button type="submit" class="login-btn">REGISTRARSE</button>
+        </div>
+    </form>
+</div>
+
+<script>
+function agregarTelefono() {
+    const contenedor = document.getElementById('telefonosExtra');
+    const grupo = document.createElement('div');
+    grupo.className = 'full-width phone-entry-group';
+
+    grupo.innerHTML = `
+        <div class="phone-type-input">
+            <label>Teléfono Adicional</label>
+            <select name="telefono_tipo">
+                <option value="celular">Celular</option>
+                <option value="fijo">Fijo</option>
+                <option value="casa">Casa</option>
+            </select>
+        </div>
+
+        <div class="phone-number-input">
+            <label>Número</label>
+            <input type="tel" name="telefono_numero" pattern="^\\d{10}$" required>
+        </div>
+    `;
+    contenedor.appendChild(grupo);
+}
+
+// Validación básica de contraseñas antes de enviar
+document.getElementById('registroForm').onsubmit = function(e) {
+    const pass = document.getElementsByName('contrasena')[0].value;
+    const confirm = document.getElementById('confirmarContrasena').value;
+    if (pass !== confirm) {
+        alert("Las contraseñas no coinciden");
+        e.preventDefault();
+    }
+};
+</script>
+
+</body>
+</html>

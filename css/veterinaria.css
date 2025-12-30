@@ -1,0 +1,32 @@
+body {
+      font-family: Arial, sans-serif;
+	  background-image: url("../imagenes/Fondo.png");
+	  color: #b2906e;
+	  margin: 0;
+	  padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+        .opciones {
+        display: grid;
+        grid-template-columns: repeat(4, 120px);
+        grid-template-rows: repeat(5, 150px);
+        gap: 50px;
+        justify-items: center;
+        align-items: center;
+        justify-content: center; 
+        align-content: center;
+    }
+    .opcion{
+        display: inline-block;
+        background-color: rgb(50, 92, 230);
+        color: white;
+        padding: 10px 10px;
+        border-radius: 6px;
+        margin-left: 20px;
+        cursor: pointer;
+        flex-direction: column; 
+        align-items: center; 
+    }
